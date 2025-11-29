@@ -1,0 +1,13 @@
+[Unit]
+Description=Process Monitoring Oneshot
+
+[Service]
+Type=oneshot
+User=monitoring
+Group=monitoring
+ExecStart=/usr/local/bin/monitoring.sh --oneshot
+Environment=PROCESS_NAME=test
+Environment=MONITORING_URL=https://test.com/monitoring/test/api
+
+[Install]
+WantedBy=multi-user.target
